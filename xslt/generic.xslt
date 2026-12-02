@@ -5,8 +5,11 @@
     version="2.0">
     
     <xsl:template match="@id">
-        <!-- copy all ids! -->
-        <xsl:copy/>
+        <xsl:param name="in_summary_table" tunnel="yes" select="false()"/>
+        <!-- copy all ids, except in summary tables, which repeat content shown elsewhere -->
+        <xsl:if test="not($in_summary_table)">
+            <xsl:copy/>
+        </xsl:if>
     </xsl:template>
     
     <xsl:template match="@break">
