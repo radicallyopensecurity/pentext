@@ -5,17 +5,55 @@
     xmlns:fo="http://www.w3.org/1999/XSL/Format"
     exclude-result-prefixes="xs my" version="2.0">
 
-    <!-- color scheme, just change these to change colors throughout the suite -->
-    <xsl:variable name="c_main">#e2632a</xsl:variable>
-    <xsl:variable name="c_support_light">#ededed</xsl:variable>
-    <xsl:variable name="c_support_subtlydarkerlight">#e4e4e4</xsl:variable>
-    <!-- used for subtle light border around support_light background -->
-    <xsl:variable name="c_support_medium">#999999</xsl:variable>
-    <!-- used for subtle light border around support_light background -->
-    <xsl:variable name="c_support_dark">#444444</xsl:variable>
-    <xsl:variable name="c_main_contrast">white</xsl:variable>
+    <!--
+        Theme selection. A theme lives in themes/<id>/theme.xml and contains the
+        colour palette, fonts, logos and optional front-page configuration.
+        Select one with the THEME parameter or the theme attribute on the document
+        root; the default theme preserves the original PenText styling.
+    -->
+    <xsl:param name="THEME" as="xs:string?" select="()"/>
+    <xsl:variable name="themeRequested"
+        select="if (normalize-space($THEME) != '') then normalize-space($THEME)
+                else if (/*/@theme) then normalize-space(string(/*/@theme))
+                else 'default'"/>
+    <xsl:variable name="themeKey" select="lower-case(normalize-space($themeRequested))"/>
+    <xsl:variable name="themeId" select="replace($themeKey, '[^a-z0-9_-]', '-')"/>
+    <xsl:variable name="themeUri" select="concat('../themes/', $themeId, '/theme.xml')"/>
+    <xsl:variable name="theme"
+        select="if (doc-available($themeUri)) then document($themeUri)/theme
+                else error((), concat('Unknown PenText theme &quot;', $themeRequested,
+                    '&quot; (expected ', $themeUri, ')'))"/>
 
-    <xsl:variable name="border-color">#444444</xsl:variable>
+    <!-- colour scheme, sourced from the selected theme -->
+    <xsl:variable name="c_main" select="string($theme/colors/main)"/>
+    <xsl:variable name="c_on_main" select="string($theme/colors/on-main)"/>
+    <xsl:variable name="c_main_contrast" select="string($theme/colors/main-contrast)"/>
+    <xsl:variable name="c_heading" select="string($theme/colors/heading)"/>
+    <xsl:variable name="c_link" select="string($theme/colors/link)"/>
+    <xsl:variable name="c_support_light" select="string($theme/colors/support-light)"/>
+    <xsl:variable name="c_support_subtlydarkerlight"
+        select="string($theme/colors/support-subtly-darker-light)"/>
+    <xsl:variable name="c_support_medium" select="string($theme/colors/support-medium)"/>
+    <xsl:variable name="c_support_dark" select="string($theme/colors/support-dark)"/>
+    <xsl:variable name="c_code_background" select="string($theme/colors/code-background)"/>
+    <xsl:variable name="border-color" select="string($theme/colors/border)"/>
+
+    <!-- fonts and logos, sourced from the selected theme -->
+    <xsl:variable name="font_body" select="string($theme/fonts/body)"/>
+    <xsl:variable name="font_heading" select="string($theme/fonts/heading)"/>
+    <xsl:variable name="font_mono" select="string($theme/fonts/mono)"/>
+    <xsl:variable name="logo_cover" select="string($theme/logos/cover)"/>
+    <xsl:variable name="logo_cover_width" select="string($theme/logos/cover-width)"/>
+    <xsl:variable name="logo_header" select="string($theme/logos/header)"/>
+    <xsl:variable name="logo_header_width" select="string($theme/logos/header-width)"/>
+    <xsl:variable name="logo_footer" select="string($theme/logos/footer)"/>
+    <xsl:variable name="logo_footer_width" select="string($theme/logos/footer-width)"/>
+    <xsl:variable name="footer_logo_placement"
+        select="string(($theme/logos/footer-placement[normalize-space()], 'margin')[1])"/>
+    <xsl:variable name="logo_html" select="string($theme/logos/html)"/>
+    <xsl:variable name="cover_background" select="string($theme/colors/cover-background)"/>
+    <xsl:variable name="frontpage_config" select="string($theme/frontpage/graphics)"/>
+    <xsl:variable name="frontpage_image_prefix" select="string($theme/frontpage/image-prefix)"/>
 
     <!-- auto numbering format (used in various docs) -->
     <xsl:param name="AUTO_NUMBERING_FORMAT" select="'1.1.1'"/>
@@ -40,20 +78,31 @@
     <!-- current second ('random' seed) -->
     <xsl:variable name="current_second" select="ceiling(seconds-from-dateTime(current-dateTime()))"/>
 
-    <!-- finding colors (used in findings & pie charts) -->
+    <!-- finding colors (used in findings & pie charts), sourced from the theme -->
     <!-- threatlevel -->
-    <xsl:variable name="color_extreme">#000000</xsl:variable>
-    <xsl:variable name="color_high">#922D00</xsl:variable>
-    <xsl:variable name="color_elevated">#E2632A</xsl:variable>
-    <xsl:variable name="color_moderate">#FFA67E</xsl:variable>
-    <xsl:variable name="color_low">#F7D4C4</xsl:variable>
-    <xsl:variable name="color_na">silver</xsl:variable>
-    <xsl:variable name="color_unknown">#EDD382</xsl:variable>
+    <xsl:variable name="color_extreme"
+        select="string(($theme/findings/extreme[normalize-space()], '#000000')[1])"/>
+    <xsl:variable name="color_high"
+        select="string(($theme/findings/high[normalize-space()], '#922D00')[1])"/>
+    <xsl:variable name="color_elevated"
+        select="string(($theme/findings/elevated[normalize-space()], '#E2632A')[1])"/>
+    <xsl:variable name="color_moderate"
+        select="string(($theme/findings/moderate[normalize-space()], '#FFA67E')[1])"/>
+    <xsl:variable name="color_low"
+        select="string(($theme/findings/low[normalize-space()], '#F7D4C4')[1])"/>
+    <xsl:variable name="color_na"
+        select="string(($theme/findings/na[normalize-space()], 'silver')[1])"/>
+    <xsl:variable name="color_unknown"
+        select="string(($theme/findings/unknown[normalize-space()], '#EDD382')[1])"/>
     <!-- status -->
-    <xsl:variable name="color_new">#CC4900</xsl:variable>
-    <xsl:variable name="color_unresolved">#FF5C00</xsl:variable>
-    <xsl:variable name="color_notretested">#FE9920</xsl:variable>
-    <xsl:variable name="color_resolved">#15B01A</xsl:variable>
+    <xsl:variable name="color_new"
+        select="string(($theme/findings/new[normalize-space()], '#CC4900')[1])"/>
+    <xsl:variable name="color_unresolved"
+        select="string(($theme/findings/unresolved[normalize-space()], '#FF5C00')[1])"/>
+    <xsl:variable name="color_notretested"
+        select="string(($theme/findings/not-retested[normalize-space()], '#FE9920')[1])"/>
+    <xsl:variable name="color_resolved"
+        select="string(($theme/findings/resolved[normalize-space()], '#15B01A')[1])"/>
 
     <!-- generic pie chart colors -->
     <xsl:variable name="generic_piecolor_1">#D9D375</xsl:variable>

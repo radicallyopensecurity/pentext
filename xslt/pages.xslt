@@ -45,8 +45,10 @@
                     xsl:use-attribute-sets="region-before-content-odd"/>
                 <fo:region-after region-name="region-after-content-odd"
                     xsl:use-attribute-sets="region-after-content"/>
-                <fo:region-start region-name="region-start-content-odd"
-                    xsl:use-attribute-sets="region-start-content-odd"/>
+                <xsl:if test="$footer_logo_placement != 'inline'">
+                    <fo:region-start region-name="region-start-content-odd"
+                        xsl:use-attribute-sets="region-start-content-odd"/>
+                </xsl:if>
             </fo:simple-page-master>
             <!-- Section Content Pages (Even) (just a change in the margins and footer) -->
             <fo:simple-page-master master-name="Section-Content-even"
@@ -57,8 +59,10 @@
                     xsl:use-attribute-sets="region-before-content-even"/>
                 <fo:region-after region-name="region-after-content-even"
                     xsl:use-attribute-sets="region-after-content"/>
-                <fo:region-end region-name="region-end-content-even"
-                    xsl:use-attribute-sets="region-end-content-even"/>
+                <xsl:if test="$footer_logo_placement != 'inline'">
+                    <fo:region-end region-name="region-end-content-even"
+                        xsl:use-attribute-sets="region-end-content-even"/>
+                </xsl:if>
             </fo:simple-page-master>
             <!-- sequence master -->
             <fo:page-sequence-master master-name="Cover">
@@ -119,7 +123,9 @@
         <xsl:param name="doctype" select="'generic'"/>
         <xsl:param name="current_second" select="1"/>
         <xsl:variable name="graphicsdoc"
-            select="document('../graphics/frontpage_graphics.xml')/frontpage_graphics/doctype[@name = $doctype]"/>
+            select="if (normalize-space($frontpage_config) != '')
+                    then document($frontpage_config)/frontpage_graphics/doctype[@name = $doctype]
+                    else ()"/>
         <xsl:variable name="available_frontpage_graphics" select="count($graphicsdoc/file)"/>
         <!-- taking the current second as a 'random number generator' -->
         <xsl:variable name="selected_graphic"
@@ -130,8 +136,8 @@
           </xsl:when>
           <xsl:otherwise>
             <xsl:variable name="frontpage_graphic" select="$graphicsdoc/file[$selected_graphic]/@name"/>
-            <xsl:attribute name="background-image">url(../graphics/<xsl:value-of
-            select="$frontpage_graphic"/>)</xsl:attribute>
+            <xsl:attribute name="background-image">url(<xsl:value-of
+            select="concat($frontpage_image_prefix, $frontpage_graphic)"/>)</xsl:attribute>
           </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
@@ -139,6 +145,9 @@
     <xsl:template name="page_footer">
         <fo:static-content flow-name="region-after-content-odd" xsl:use-attribute-sets="FooterFont">
             <fo:block xsl:use-attribute-sets="footer-odd">
+                <xsl:if test="$footer_logo_placement = 'inline'">
+                    <xsl:call-template name="footer-logo-inline"/>
+                </xsl:if>
                 <fo:retrieve-marker retrieve-class-name="tab"/>
                 <fo:leader leader-pattern="space"/>
                 <fo:inline>
@@ -264,15 +273,25 @@
     </xsl:template>
 
     <xsl:template name="footerlogo">
-        <fo:static-content flow-name="region-start-content-odd">
-            <fo:block>
-                <fo:block-container xsl:use-attribute-sets="footerlogo">
-                    <fo:block>
-                        <fo:external-graphic src="../graphics/logo_footer.png"/>
-                    </fo:block>
-                </fo:block-container>
-            </fo:block>
-        </fo:static-content>
+        <xsl:if test="$footer_logo_placement != 'inline'">
+            <fo:static-content flow-name="region-start-content-odd">
+                <fo:block>
+                    <fo:block-container xsl:use-attribute-sets="footerlogo">
+                        <fo:block>
+                            <fo:external-graphic src="{$logo_footer}"
+                                width="{$logo_footer_width}" content-height="scale-to-fit"/>
+                        </fo:block>
+                    </fo:block-container>
+                </fo:block>
+            </fo:static-content>
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template name="footer-logo-inline">
+        <fo:inline xsl:use-attribute-sets="footerlogo-inline">
+            <fo:external-graphic src="{$logo_footer}" width="{$logo_footer_width}"
+                content-height="scale-to-fit"/>
+        </fo:inline>
     </xsl:template>
 
     <xsl:template name="FrontMatter">

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<theme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       id="default"
+       xsi:noNamespaceSchemaLocation="../dtd/theme.xsd"
+>
+  <name>PenText default</name>
+  <description>The original PenText colours, fonts and logos. Used when no theme is
+    selected.</description>
+  <colors>
+    <main>#e2632a</main>
+    <on-main>#ffffff</on-main>
+    <main-contrast>#ffffff</main-contrast>
+    <heading>#e2632a</heading>
+    <link>#e2632a</link>
+    <support-light>#ededed</support-light>
+    <support-subtly-darker-light>#e4e4e4</support-subtly-darker-light>
+    <support-medium>#999999</support-medium>
+    <support-dark>#444444</support-dark>
+    <border>#444444</border>
+    <code-background>#eeeeee</code-background>
+    <cover-background>transparent</cover-background>
+  </colors>
+  <fonts>
+    <body>LiberationSansNarrow</body>
+    <heading>OpenSans</heading>
+    <mono>LiberationMono</mono>
+  </fonts>
+  <logos>
+    <cover>../graphics/logo_large.png</cover>
+    <cover-width>17cm</cover-width>
+    <header>../graphics/logo_alt.png</header>
+    <header-width>30mm</header-width>
+    <footer>../graphics/logo_footer.png</footer>
+    <footer-width>18mm</footer-width>
+    <html>../graphics/logo.png</html>
+  </logos>
+  <findings>
+    <extreme>#000000</extreme>
+    <high>#922D00</high>
+    <elevated>#E2632A</elevated>
+    <moderate>#FFA67E</moderate>
+    <low>#F7D4C4</low>
+    <na>silver</na>
+    <unknown>#EDD382</unknown>
+    <new>#CC4900</new>
+    <unresolved>#FF5C00</unresolved>
+    <not-retested>#FE9920</not-retested>
+    <resolved>#15B01A</resolved>
+  </findings>
+  <frontpage>
+    <graphics>../graphics/frontpage_graphics.xml</graphics>
+    <image-prefix>../graphics/</image-prefix>
+  </frontpage>
+</theme>

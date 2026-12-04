@@ -400,7 +400,7 @@ body {
   font-size: 1.5em; /* currently ems cause chrome bug misinterpreting rems on body element */
   line-height: 1.6;
   font-weight: 400;
-  font-family: "Open Sans", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "<xsl:value-of select='$font_body'/>", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: <xsl:value-of select="$c_support_dark"/>; }
 
 
@@ -434,7 +434,7 @@ p {
 /* Links
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 a {
-  color: <xsl:value-of select="$c_main"/>; }
+  color: <xsl:value-of select="$c_link"/>; }
 a:hover {
   color: <xsl:value-of select="$c_support_medium"/>; }
 
@@ -538,7 +538,7 @@ hr {
   margin-top: 3rem;
   margin-bottom: 3.5rem;
   border-width: 0;
-  border-top: 1px solid <xsl:value-of select="$c_main"/>; }
+  border-top: 1px solid <xsl:value-of select="$c_heading"/>; }
 
 
 /* Clearing

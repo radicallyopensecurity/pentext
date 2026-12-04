@@ -3,10 +3,6 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:my="http://www.radical.sexy"
     exclude-result-prefixes="xs my" xmlns:fo="http://www.w3.org/1999/XSL/Format" version="2.0">
 
-    <xsl:variable name="c_main">#e2632a</xsl:variable>
-    <xsl:variable name="c_support_light">#ededed</xsl:variable>
-    <xsl:variable name="c_support_dark">#414241</xsl:variable>
-
     <xsl:template match="section | appendix | finding | non-finding | annex">
         <xsl:param name="execsummary" tunnel="yes"/>
         <xsl:if test="not(@visibility = 'hidden')">

@@ -57,7 +57,7 @@
             <div class="container">
                 <div class="row">
                     <div class="offset-by-two columns">
-                        <img src="../graphics/logo.png" class="logo"/>
+                        <img src="{$logo_html}" class="logo"/>
                     </div>
                 </div>
                 <div class="row">

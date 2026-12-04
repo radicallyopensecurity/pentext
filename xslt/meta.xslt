@@ -21,7 +21,7 @@
 
         <fo:block xsl:use-attribute-sets="frontpagetext">
             <fo:block xsl:use-attribute-sets="frontlogo">
-                <fo:external-graphic src="../graphics/logo_large.png" width="17cm"
+                <fo:external-graphic src="{$logo_cover}" width="{$logo_cover_width}"
                     content-height="scale-to-fit"/>
             </fo:block>
             <fo:footnote>
@@ -445,7 +445,9 @@
         <xsl:param name="doctype" select="'generic'"/>
         <xsl:param name="current_second" select="1"/>
         <xsl:variable name="graphicsdoc"
-            select="document('../graphics/frontpage_graphics.xml')/frontpage_graphics/doctype[@name = $doctype]"/>
+            select="if (normalize-space($frontpage_config) != '')
+                    then document($frontpage_config)/frontpage_graphics/doctype[@name = $doctype]
+                    else ()"/>
         <xsl:variable name="available_frontpage_graphics" select="count($graphicsdoc/file)"/>
 
         <!-- taking the current second as a 'random number generator' -->
