@@ -244,7 +244,7 @@
                             </td>
                             <td>
                                 <xsl:value-of
-                                    select="format-dateTime(@date, '[MNn] [D1o], [Y]', 'en', (), ())"
+                                    select="my:formatDate(@date, '[MNn] [D1o], [Y]')"
                                 />
                             </td>
                             <td>
