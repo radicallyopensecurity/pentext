@@ -1,229 +1,89 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           elementFormDefault="qualified"
->
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- themes/<id>/theme.xml; values a theme leaves out come from themes/default/theme.xml -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
   <xs:element name="theme">
     <xs:complexType>
-      <xs:sequence>
-        <xs:element name="name"
-                    type="xs:string"
-        />
-        <xs:element minOccurs="0"
-                    name="description"
-                    type="xs:string"
-        />
-        <xs:element minOccurs="0"
-                    name="source"
-                    type="xs:string"
-        />
-        <xs:element minOccurs="0"
-                    name="credit"
-                    type="xs:string"
-        />
-        <xs:element minOccurs="0"
-                    name="source-palette"
-        >
+      <xs:all>
+        <xs:element name="colors" minOccurs="0">
           <xs:complexType>
-            <xs:sequence>
-              <xs:element name="dk1"
-                          type="color"
-              />
-              <xs:element name="lt1"
-                          type="color"
-              />
-              <xs:element name="dk2"
-                          type="color"
-              />
-              <xs:element name="lt2"
-                          type="color"
-              />
-              <xs:element name="accent1"
-                          type="color"
-              />
-              <xs:element name="accent2"
-                          type="color"
-              />
-              <xs:element name="accent3"
-                          type="color"
-              />
-              <xs:element name="accent4"
-                          type="color"
-              />
-              <xs:element name="accent5"
-                          type="color"
-              />
-              <xs:element name="accent6"
-                          type="color"
-              />
-              <xs:element name="hlink"
-                          type="color"
-              />
-              <xs:element name="folHlink"
-                          type="color"
-              />
-            </xs:sequence>
+            <xs:all>
+              <xs:element name="main" type="color" minOccurs="0"/>
+              <xs:element name="on-main" type="color" minOccurs="0"/>
+              <xs:element name="main-contrast" type="color" minOccurs="0"/>
+              <xs:element name="heading" type="color" minOccurs="0"/>
+              <xs:element name="link" type="color" minOccurs="0"/>
+              <xs:element name="support-light" type="color" minOccurs="0"/>
+              <xs:element name="support-subtly-darker-light" type="color" minOccurs="0"/>
+              <xs:element name="support-medium" type="color" minOccurs="0"/>
+              <xs:element name="support-dark" type="color" minOccurs="0"/>
+              <xs:element name="border" type="color" minOccurs="0"/>
+              <xs:element name="code-background" type="color" minOccurs="0"/>
+              <xs:element name="cover-background" type="color" minOccurs="0"/>
+            </xs:all>
           </xs:complexType>
         </xs:element>
-        <xs:element name="colors">
+        <xs:element name="fonts" minOccurs="0">
           <xs:complexType>
-            <xs:sequence>
-              <xs:element name="main"
-                          type="color"
-              />
-              <xs:element name="on-main"
-                          type="color"
-              />
-              <xs:element name="main-contrast"
-                          type="color"
-              />
-              <xs:element name="heading"
-                          type="color"
-              />
-              <xs:element name="link"
-                          type="color"
-              />
-              <xs:element name="support-light"
-                          type="color"
-              />
-              <xs:element name="support-subtly-darker-light"
-                          type="color"
-              />
-              <xs:element name="support-medium"
-                          type="color"
-              />
-              <xs:element name="support-dark"
-                          type="color"
-              />
-              <xs:element name="border"
-                          type="color"
-              />
-              <xs:element name="code-background"
-                          type="color"
-              />
-              <xs:element minOccurs="0"
-                          name="cover-background"
-                          type="color"
-              />
-            </xs:sequence>
+            <xs:all>
+              <xs:element name="body" type="xs:string" minOccurs="0"/>
+              <xs:element name="heading" type="xs:string" minOccurs="0"/>
+              <xs:element name="mono" type="xs:string" minOccurs="0"/>
+            </xs:all>
           </xs:complexType>
         </xs:element>
-        <xs:element name="fonts">
+        <xs:element name="logos" minOccurs="0">
           <xs:complexType>
-            <xs:sequence>
-              <xs:element name="body"
-                          type="xs:string"
-              />
-              <xs:element name="heading"
-                          type="xs:string"
-              />
-              <xs:element name="mono"
-                          type="xs:string"
-              />
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="logos">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="cover"
-                          type="xs:string"
-              />
-              <xs:element name="cover-width"
-                          type="xs:string"
-              />
-              <xs:element name="header"
-                          type="xs:string"
-              />
-              <xs:element name="header-width"
-                          type="xs:string"
-              />
-              <xs:element name="footer"
-                          type="xs:string"
-              />
-              <xs:element name="footer-width"
-                          type="xs:string"
-              />
-              <xs:element minOccurs="0"
-                          name="footer-placement"
-              >
+            <xs:all>
+              <xs:element name="cover" type="xs:string" minOccurs="0"/>
+              <xs:element name="cover-width" type="xs:string" minOccurs="0"/>
+              <xs:element name="header" type="xs:string" minOccurs="0"/>
+              <xs:element name="header-width" type="xs:string" minOccurs="0"/>
+              <xs:element name="footer" type="xs:string" minOccurs="0"/>
+              <xs:element name="footer-width" type="xs:string" minOccurs="0"/>
+              <xs:element name="footer-placement" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
-                    <xs:enumeration value="margin" />
-                    <xs:enumeration value="inline" />
+                    <xs:enumeration value="margin"/>
+                    <xs:enumeration value="inline"/>
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="html"
-                          type="xs:string"
-              />
-            </xs:sequence>
+              <xs:element name="html" type="xs:string" minOccurs="0"/>
+            </xs:all>
           </xs:complexType>
         </xs:element>
-        <xs:element minOccurs="0"
-                    name="findings"
-        >
+        <xs:element name="findings" minOccurs="0">
           <xs:complexType>
-            <xs:sequence>
-              <xs:element name="extreme"
-                          type="color"
-              />
-              <xs:element name="high"
-                          type="color"
-              />
-              <xs:element name="elevated"
-                          type="color"
-              />
-              <xs:element name="moderate"
-                          type="color"
-              />
-              <xs:element name="low"
-                          type="color"
-              />
-              <xs:element name="na"
-                          type="color"
-              />
-              <xs:element name="unknown"
-                          type="color"
-              />
-              <xs:element name="new"
-                          type="color"
-              />
-              <xs:element name="unresolved"
-                          type="color"
-              />
-              <xs:element name="not-retested"
-                          type="color"
-              />
-              <xs:element name="resolved"
-                          type="color"
-              />
-            </xs:sequence>
+            <xs:all>
+              <xs:element name="extreme" type="color" minOccurs="0"/>
+              <xs:element name="high" type="color" minOccurs="0"/>
+              <xs:element name="elevated" type="color" minOccurs="0"/>
+              <xs:element name="moderate" type="color" minOccurs="0"/>
+              <xs:element name="low" type="color" minOccurs="0"/>
+              <xs:element name="na" type="color" minOccurs="0"/>
+              <xs:element name="unknown" type="color" minOccurs="0"/>
+              <xs:element name="new" type="color" minOccurs="0"/>
+              <xs:element name="unresolved" type="color" minOccurs="0"/>
+              <xs:element name="not-retested" type="color" minOccurs="0"/>
+              <xs:element name="resolved" type="color" minOccurs="0"/>
+            </xs:all>
           </xs:complexType>
         </xs:element>
-        <xs:element minOccurs="0"
-                    name="frontpage"
-        >
+        <xs:element name="frontpage" minOccurs="0">
           <xs:complexType>
-            <xs:sequence>
-              <xs:element name="graphics"
-                          type="xs:string"
-              />
-              <xs:element name="image-prefix"
-                          type="xs:string"
-              />
-            </xs:sequence>
+            <xs:all>
+              <xs:element name="graphics" type="xs:string" minOccurs="0"/>
+            </xs:all>
           </xs:complexType>
         </xs:element>
-      </xs:sequence>
-      <xs:attribute name="id"
-                    type="xs:NCName"
-                    use="required"
-      />
+      </xs:all>
     </xs:complexType>
   </xs:element>
+
   <xs:simpleType name="color">
     <xs:restriction base="xs:string">
-      <xs:pattern value="(#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}))|(silver|white|black|transparent)" />
+      <xs:pattern value="#[0-9A-Fa-f]{3}|#[0-9A-Fa-f]{6}|[a-z]+"/>
     </xs:restriction>
   </xs:simpleType>
 </xs:schema>

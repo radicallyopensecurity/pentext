@@ -32,7 +32,7 @@
     
     <!-- Pages -->
     <xsl:attribute-set name="region-body-cover">
-        <xsl:attribute name="background-color"><xsl:value-of select="$cover_background"/></xsl:attribute>
+        <xsl:attribute name="background-color"><xsl:value-of select="$c_cover_background"/></xsl:attribute>
     </xsl:attribute-set>
    
     <!-- Findings -->

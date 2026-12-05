@@ -65,7 +65,7 @@
 
     <xsl:attribute-set name="title">
         <xsl:attribute name="keep-with-next.within-page">always</xsl:attribute>
-        <xsl:attribute name="color"><xsl:value-of select="$c_support_dark"/></xsl:attribute>
+        <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-family"><xsl:value-of select="$font_heading"/></xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="numbered-title">
@@ -330,6 +330,8 @@
         <xsl:attribute name="margin-left">0.2cm</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="footerlogo-inline">
+        <!-- aligns the logo with the body text, like the page number on the right -->
+        <xsl:attribute name="padding-left">2cm</xsl:attribute>
         <xsl:attribute name="padding-right">1cm</xsl:attribute>
         <xsl:attribute name="vertical-align">middle</xsl:attribute>
     </xsl:attribute-set>
@@ -341,7 +343,7 @@
         <!-- fo:footnote-body element -->
         <xsl:attribute name="font-family"><xsl:value-of select="$font_body"/></xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="color"><xsl:value-of select="$c_support_dark"/></xsl:attribute>
+        <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="text-align">left</xsl:attribute>
     </xsl:attribute-set>
@@ -446,7 +448,7 @@
     <xsl:attribute-set name="section-toc-footnote">
         <xsl:attribute name="font-family"><xsl:value-of select="$font_body"/></xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
-        <xsl:attribute name="color"><xsl:value-of select="$c_support_dark"/></xsl:attribute>
+        <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="text-align">left</xsl:attribute>
     </xsl:attribute-set>

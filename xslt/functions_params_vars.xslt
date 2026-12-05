@@ -5,55 +5,48 @@
     xmlns:fo="http://www.w3.org/1999/XSL/Format"
     exclude-result-prefixes="xs my" version="2.0">
 
-    <!--
-        Theme selection. A theme lives in themes/<id>/theme.xml and contains the
-        colour palette, fonts, logos and optional front-page configuration.
-        Select one with the THEME parameter or the theme attribute on the document
-        root; the default theme preserves the original PenText styling.
-    -->
-    <xsl:param name="THEME" as="xs:string?" select="()"/>
-    <xsl:variable name="themeRequested"
-        select="if (normalize-space($THEME) != '') then normalize-space($THEME)
-                else if (/*/@theme) then normalize-space(string(/*/@theme))
-                else 'default'"/>
-    <xsl:variable name="themeKey" select="lower-case(normalize-space($themeRequested))"/>
-    <xsl:variable name="themeId" select="replace($themeKey, '[^a-z0-9_-]', '-')"/>
-    <xsl:variable name="themeUri" select="concat('../themes/', $themeId, '/theme.xml')"/>
-    <xsl:variable name="theme"
-        select="if (doc-available($themeUri)) then document($themeUri)/theme
-                else error((), concat('Unknown PenText theme &quot;', $themeRequested,
-                    '&quot; (expected ', $themeUri, ')'))"/>
+    <!-- theme: the THEME parameter, else the theme attribute of the root, else default -->
+    <xsl:param name="THEME" select="''"/>
+    <xsl:variable name="themes"
+        select="doc(concat('../themes/', (($THEME, /*/@theme)[normalize-space()], 'default')[1], '/theme.xml'))/theme,
+            doc('../themes/default/theme.xml')/theme"/>
+    <!-- a theme value; values the theme leaves out come from the default theme -->
+    <xsl:function name="my:theme" as="xs:string">
+        <xsl:param name="group" as="xs:string"/>
+        <xsl:param name="name" as="xs:string"/>
+        <xsl:sequence
+            select="string((for $theme in $themes return $theme/*[name() = $group]/*[name() = $name])[1])"/>
+    </xsl:function>
 
-    <!-- colour scheme, sourced from the selected theme -->
-    <xsl:variable name="c_main" select="string($theme/colors/main)"/>
-    <xsl:variable name="c_on_main" select="string($theme/colors/on-main)"/>
-    <xsl:variable name="c_main_contrast" select="string($theme/colors/main-contrast)"/>
-    <xsl:variable name="c_heading" select="string($theme/colors/heading)"/>
-    <xsl:variable name="c_link" select="string($theme/colors/link)"/>
-    <xsl:variable name="c_support_light" select="string($theme/colors/support-light)"/>
-    <xsl:variable name="c_support_subtlydarkerlight"
-        select="string($theme/colors/support-subtly-darker-light)"/>
-    <xsl:variable name="c_support_medium" select="string($theme/colors/support-medium)"/>
-    <xsl:variable name="c_support_dark" select="string($theme/colors/support-dark)"/>
-    <xsl:variable name="c_code_background" select="string($theme/colors/code-background)"/>
-    <xsl:variable name="border-color" select="string($theme/colors/border)"/>
+    <!-- color scheme -->
+    <xsl:variable name="c_main" select="my:theme('colors', 'main')"/>
+    <xsl:variable name="c_on_main" select="my:theme('colors', 'on-main')"/>
+    <xsl:variable name="c_main_contrast" select="my:theme('colors', 'main-contrast')"/>
+    <xsl:variable name="c_heading" select="my:theme('colors', 'heading')"/>
+    <xsl:variable name="c_link" select="my:theme('colors', 'link')"/>
+    <xsl:variable name="c_support_light" select="my:theme('colors', 'support-light')"/>
+    <xsl:variable name="c_support_subtlydarkerlight" select="my:theme('colors', 'support-subtly-darker-light')"/>
+    <xsl:variable name="c_support_medium" select="my:theme('colors', 'support-medium')"/>
+    <xsl:variable name="c_support_dark" select="my:theme('colors', 'support-dark')"/>
+    <xsl:variable name="c_code_background" select="my:theme('colors', 'code-background')"/>
+    <xsl:variable name="c_cover_background" select="my:theme('colors', 'cover-background')"/>
+    <xsl:variable name="border-color" select="my:theme('colors', 'border')"/>
 
-    <!-- fonts and logos, sourced from the selected theme -->
-    <xsl:variable name="font_body" select="string($theme/fonts/body)"/>
-    <xsl:variable name="font_heading" select="string($theme/fonts/heading)"/>
-    <xsl:variable name="font_mono" select="string($theme/fonts/mono)"/>
-    <xsl:variable name="logo_cover" select="string($theme/logos/cover)"/>
-    <xsl:variable name="logo_cover_width" select="string($theme/logos/cover-width)"/>
-    <xsl:variable name="logo_header" select="string($theme/logos/header)"/>
-    <xsl:variable name="logo_header_width" select="string($theme/logos/header-width)"/>
-    <xsl:variable name="logo_footer" select="string($theme/logos/footer)"/>
-    <xsl:variable name="logo_footer_width" select="string($theme/logos/footer-width)"/>
-    <xsl:variable name="footer_logo_placement"
-        select="string(($theme/logos/footer-placement[normalize-space()], 'margin')[1])"/>
-    <xsl:variable name="logo_html" select="string($theme/logos/html)"/>
-    <xsl:variable name="cover_background" select="string($theme/colors/cover-background)"/>
-    <xsl:variable name="frontpage_config" select="string($theme/frontpage/graphics)"/>
-    <xsl:variable name="frontpage_image_prefix" select="string($theme/frontpage/image-prefix)"/>
+    <!-- fonts, logos and front page graphics -->
+    <xsl:variable name="font_body" select="my:theme('fonts', 'body')"/>
+    <xsl:variable name="font_heading" select="my:theme('fonts', 'heading')"/>
+    <xsl:variable name="font_mono" select="my:theme('fonts', 'mono')"/>
+    <xsl:variable name="logo_cover" select="my:theme('logos', 'cover')"/>
+    <xsl:variable name="logo_cover_width" select="my:theme('logos', 'cover-width')"/>
+    <xsl:variable name="logo_header" select="my:theme('logos', 'header')"/>
+    <xsl:variable name="logo_header_width" select="my:theme('logos', 'header-width')"/>
+    <xsl:variable name="logo_footer" select="my:theme('logos', 'footer')"/>
+    <xsl:variable name="logo_footer_width" select="my:theme('logos', 'footer-width')"/>
+    <xsl:variable name="footer_logo_placement" select="my:theme('logos', 'footer-placement')"/>
+    <xsl:variable name="logo_html" select="my:theme('logos', 'html')"/>
+    <xsl:variable name="frontpage_config" select="my:theme('frontpage', 'graphics')"/>
+    <!-- the images listed in frontpage_config are next to it -->
+    <xsl:variable name="frontpage_image_prefix" select="replace($frontpage_config, '[^/]+$', '')"/>
 
     <!-- auto numbering format (used in various docs) -->
     <xsl:param name="AUTO_NUMBERING_FORMAT" select="'1.1.1'"/>
@@ -78,31 +71,20 @@
     <!-- current second ('random' seed) -->
     <xsl:variable name="current_second" select="ceiling(seconds-from-dateTime(current-dateTime()))"/>
 
-    <!-- finding colors (used in findings & pie charts), sourced from the theme -->
+    <!-- finding colors (used in findings & pie charts) -->
     <!-- threatlevel -->
-    <xsl:variable name="color_extreme"
-        select="string(($theme/findings/extreme[normalize-space()], '#000000')[1])"/>
-    <xsl:variable name="color_high"
-        select="string(($theme/findings/high[normalize-space()], '#922D00')[1])"/>
-    <xsl:variable name="color_elevated"
-        select="string(($theme/findings/elevated[normalize-space()], '#E2632A')[1])"/>
-    <xsl:variable name="color_moderate"
-        select="string(($theme/findings/moderate[normalize-space()], '#FFA67E')[1])"/>
-    <xsl:variable name="color_low"
-        select="string(($theme/findings/low[normalize-space()], '#F7D4C4')[1])"/>
-    <xsl:variable name="color_na"
-        select="string(($theme/findings/na[normalize-space()], 'silver')[1])"/>
-    <xsl:variable name="color_unknown"
-        select="string(($theme/findings/unknown[normalize-space()], '#EDD382')[1])"/>
+    <xsl:variable name="color_extreme" select="my:theme('findings', 'extreme')"/>
+    <xsl:variable name="color_high" select="my:theme('findings', 'high')"/>
+    <xsl:variable name="color_elevated" select="my:theme('findings', 'elevated')"/>
+    <xsl:variable name="color_moderate" select="my:theme('findings', 'moderate')"/>
+    <xsl:variable name="color_low" select="my:theme('findings', 'low')"/>
+    <xsl:variable name="color_na" select="my:theme('findings', 'na')"/>
+    <xsl:variable name="color_unknown" select="my:theme('findings', 'unknown')"/>
     <!-- status -->
-    <xsl:variable name="color_new"
-        select="string(($theme/findings/new[normalize-space()], '#CC4900')[1])"/>
-    <xsl:variable name="color_unresolved"
-        select="string(($theme/findings/unresolved[normalize-space()], '#FF5C00')[1])"/>
-    <xsl:variable name="color_notretested"
-        select="string(($theme/findings/not-retested[normalize-space()], '#FE9920')[1])"/>
-    <xsl:variable name="color_resolved"
-        select="string(($theme/findings/resolved[normalize-space()], '#15B01A')[1])"/>
+    <xsl:variable name="color_new" select="my:theme('findings', 'new')"/>
+    <xsl:variable name="color_unresolved" select="my:theme('findings', 'unresolved')"/>
+    <xsl:variable name="color_notretested" select="my:theme('findings', 'not-retested')"/>
+    <xsl:variable name="color_resolved" select="my:theme('findings', 'resolved')"/>
 
     <!-- generic pie chart colors -->
     <xsl:variable name="generic_piecolor_1">#D9D375</xsl:variable>

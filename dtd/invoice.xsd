@@ -18,6 +18,7 @@
             <xs:attribute name="invoice_no" type="xs:string"/>
             <xs:attribute name="date" type="xs:date" use="optional"/>
             <xs:attribute ref="denomination" use="optional"/>
+            <xs:attribute name="theme" use="optional" type="xs:NCName"/>
         </xs:complexType>
     </xs:element>
     <xs:element name="meta">

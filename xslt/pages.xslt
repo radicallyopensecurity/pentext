@@ -278,8 +278,7 @@
                 <fo:block>
                     <fo:block-container xsl:use-attribute-sets="footerlogo">
                         <fo:block>
-                            <fo:external-graphic src="{$logo_footer}"
-                                width="{$logo_footer_width}" content-height="scale-to-fit"/>
+                            <xsl:call-template name="footer-logo-graphic"/>
                         </fo:block>
                     </fo:block-container>
                 </fo:block>
@@ -289,9 +288,17 @@
 
     <xsl:template name="footer-logo-inline">
         <fo:inline xsl:use-attribute-sets="footerlogo-inline">
-            <fo:external-graphic src="{$logo_footer}" width="{$logo_footer_width}"
-                content-height="scale-to-fit"/>
+            <xsl:call-template name="footer-logo-graphic"/>
         </fo:inline>
+    </xsl:template>
+
+    <xsl:template name="footer-logo-graphic">
+        <fo:external-graphic src="{$logo_footer}">
+            <xsl:if test="$logo_footer_width != ''">
+                <xsl:attribute name="width" select="$logo_footer_width"/>
+                <xsl:attribute name="content-height">scale-to-fit</xsl:attribute>
+            </xsl:if>
+        </fo:external-graphic>
     </xsl:template>
 
     <xsl:template name="FrontMatter">
