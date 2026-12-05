@@ -31,7 +31,7 @@
     <!-- Text -->
     <xsl:attribute-set name="DefaultFont">
         <xsl:attribute name="color"><xsl:value-of select="$c_support_dark"/></xsl:attribute>
-        <xsl:attribute name="font-family">LiberationSansNarrow</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_body"/></xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="HeaderFont" use-attribute-sets="DefaultFont"/>
@@ -40,7 +40,7 @@
         <xsl:attribute name="font-size">11pt</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="PieFont">
-        <xsl:attribute name="font-family">LiberationSansNarrow</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_body"/></xsl:attribute>
         <xsl:attribute name="font-size">11pt</xsl:attribute>
         <xsl:attribute name="color">black</xsl:attribute>
     </xsl:attribute-set>
@@ -48,7 +48,7 @@
         <xsl:attribute name="font-size">8pt</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="PreFont" use-attribute-sets="DefaultFont">
-        <xsl:attribute name="font-family">LiberationMono</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_mono"/></xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
     </xsl:attribute-set>
     
@@ -66,7 +66,7 @@
     <xsl:attribute-set name="title">
         <xsl:attribute name="keep-with-next.within-page">always</xsl:attribute>
         <xsl:attribute name="color">black</xsl:attribute>
-        <xsl:attribute name="font-family">OpenSans</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_heading"/></xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="numbered-title">
         <xsl:attribute name="provisional-label-separation">3mm</xsl:attribute>
@@ -74,12 +74,12 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="title-0" use-attribute-sets="title">
         <xsl:attribute name="font-size">16pt</xsl:attribute>
-        <xsl:attribute name="color"><xsl:value-of select="$c_main_contrast"/></xsl:attribute>
+        <xsl:attribute name="color"><xsl:value-of select="$c_on_main"/></xsl:attribute>
         <xsl:attribute name="margin-top">0.4cm</xsl:attribute>
         <xsl:attribute name="margin-bottom">0.4cm</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="title-1" use-attribute-sets="title">
-        <xsl:attribute name="color"><xsl:value-of select="$c_main"/></xsl:attribute>
+        <xsl:attribute name="color"><xsl:value-of select="$c_heading"/></xsl:attribute>
         <xsl:attribute name="font-size">16pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">0.6cm</xsl:attribute>
     </xsl:attribute-set>
@@ -109,13 +109,13 @@
         <xsl:attribute name="margin-top">0.4cm</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="title-toc" use-attribute-sets="title">
-        <xsl:attribute name="color"><xsl:value-of select="$c_main"/></xsl:attribute>
+        <xsl:attribute name="color"><xsl:value-of select="$c_heading"/></xsl:attribute>
         <xsl:attribute name="font-size">18pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">0.7cm</xsl:attribute>
-        <xsl:attribute name="font-family">OpenSans</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_heading"/></xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="title-waiver" use-attribute-sets="title">
-        <xsl:attribute name="color"><xsl:value-of select="$c_main"/></xsl:attribute>
+        <xsl:attribute name="color"><xsl:value-of select="$c_heading"/></xsl:attribute>
         <xsl:attribute name="font-size">16pt</xsl:attribute>
         <xsl:attribute name="margin-bottom">1cm</xsl:attribute>
         <xsl:attribute name="text-transform">capitalize</xsl:attribute>
@@ -155,14 +155,14 @@
         <xsl:attribute name="text-decoration">underline</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="code" use-attribute-sets="DefaultFont">
-        <xsl:attribute name="font-family">LiberationMono</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_mono"/></xsl:attribute>
         <xsl:attribute name="font-size">85%</xsl:attribute>
-        <xsl:attribute name="background-color">#eeeeee</xsl:attribute>
+        <xsl:attribute name="background-color"><xsl:value-of select="$c_code_background"/></xsl:attribute>
         <xsl:attribute name="padding-top">2pt</xsl:attribute>
         <xsl:attribute name="padding-bottom">1pt</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="code-title" use-attribute-sets="DefaultFont">
-        <xsl:attribute name="font-family">LiberationMono</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_mono"/></xsl:attribute>
         <xsl:attribute name="color">inherit</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
         <xsl:attribute name="font-size">85%</xsl:attribute>
@@ -176,7 +176,7 @@
         <xsl:attribute name="vertical-align">sub</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="link">
-        <xsl:attribute name="color"><xsl:value-of select="$c_main"/></xsl:attribute>
+        <xsl:attribute name="color"><xsl:value-of select="$c_link"/></xsl:attribute>
     </xsl:attribute-set>
     
     <!-- bibliography -->
@@ -329,13 +329,19 @@
         <xsl:attribute name="padding-top">23.3cm</xsl:attribute>
         <xsl:attribute name="margin-left">0.2cm</xsl:attribute>
     </xsl:attribute-set>
+    <xsl:attribute-set name="footerlogo-inline">
+        <!-- aligns the logo with the body text, like the page number on the right -->
+        <xsl:attribute name="padding-left">2cm</xsl:attribute>
+        <xsl:attribute name="padding-right">1cm</xsl:attribute>
+        <xsl:attribute name="vertical-align">middle</xsl:attribute>
+    </xsl:attribute-set>
     <xsl:attribute-set name="frontlogo">
         <xsl:attribute name="margin-left">2cm</xsl:attribute>
         <xsl:attribute name="margin-top">3cm</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="front-titleblock-container">
         <!-- fo:footnote-body element -->
-        <xsl:attribute name="font-family">LiberationSansNarrow</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_body"/></xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
         <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
@@ -387,7 +393,7 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="th" use-attribute-sets="td  indent_reset">
         <xsl:attribute name="background-color"><xsl:value-of select="$c_main"/></xsl:attribute>
-        <xsl:attribute name="color"><xsl:value-of select="$c_main_contrast"/></xsl:attribute>
+        <xsl:attribute name="color"><xsl:value-of select="$c_on_main"/></xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="td" use-attribute-sets="indent_reset">
         <xsl:attribute name="padding-left">4pt</xsl:attribute>
@@ -440,7 +446,7 @@
         <xsl:attribute name="padding-bottom">2cm</xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="section-toc-footnote">
-        <xsl:attribute name="font-family">LiberationSansNarrow</xsl:attribute>
+        <xsl:attribute name="font-family"><xsl:value-of select="$font_body"/></xsl:attribute>
         <xsl:attribute name="font-size">10pt</xsl:attribute>
         <xsl:attribute name="color">black</xsl:attribute>
         <xsl:attribute name="font-weight">normal</xsl:attribute>
@@ -530,8 +536,8 @@
     <xsl:attribute-set name="logo">
         <xsl:attribute name="padding-top">0cm</xsl:attribute>
         <xsl:attribute name="padding-bottom">0cm</xsl:attribute>
-        <xsl:attribute name="src">url(../graphics/logo_alt.png)</xsl:attribute>
-        <xsl:attribute name="width">30mm</xsl:attribute>
+        <xsl:attribute name="src">url(<xsl:value-of select="$logo_header"/>)</xsl:attribute>
+        <xsl:attribute name="width"><xsl:value-of select="$logo_header_width"/></xsl:attribute>
         <xsl:attribute name="content-width">scale-to-fit</xsl:attribute>
         <xsl:attribute name="content-height">scale-to-fit</xsl:attribute>
         <xsl:attribute name="scaling">uniform</xsl:attribute>
@@ -549,7 +555,7 @@
     </xsl:attribute-set>
     <xsl:attribute-set name="main-color">
         <xsl:attribute name="color">
-            <xsl:value-of select="$c_main"/>
+            <xsl:value-of select="$c_heading"/>
         </xsl:attribute>
     </xsl:attribute-set>
     <xsl:attribute-set name="footer">

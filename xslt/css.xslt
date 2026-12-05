@@ -434,7 +434,7 @@ p {
 /* Links
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 a {
-  color: <xsl:value-of select="$c_main"/>; }
+  color: <xsl:value-of select="$c_link"/>; }
 a:hover {
   color: <xsl:value-of select="$c_support_medium"/>; }
 
@@ -538,7 +538,7 @@ hr {
   margin-top: 3rem;
   margin-bottom: 3.5rem;
   border-width: 0;
-  border-top: 1px solid <xsl:value-of select="$c_main"/>; }
+  border-top: 1px solid <xsl:value-of select="$c_heading"/>; }
 
 
 /* Clearing

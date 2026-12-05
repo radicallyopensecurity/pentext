@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<theme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../dtd/theme.xsd"
+>
+  <colors>
+    <main>#e2632a</main>
+    <!-- text on main -->
+    <on-main>white</on-main>
+    <!-- cover subtitle and meta rows -->
+    <main-contrast>white</main-contrast>
+    <heading>#e2632a</heading>
+    <link>#e2632a</link>
+    <support-light>#ededed</support-light>
+    <support-subtly-darker-light>#e4e4e4</support-subtly-darker-light>
+    <support-medium>#999999</support-medium>
+    <!-- text -->
+    <support-dark>#444444</support-dark>
+    <border>#444444</border>
+    <code-background>#eeeeee</code-background>
+    <cover-background>transparent</cover-background>
+  </colors>
+  <!-- font families from fonts/fop.conf -->
+  <fonts>
+    <body>LiberationSansNarrow</body>
+    <heading>OpenSans</heading>
+    <mono>LiberationMono</mono>
+  </fonts>
+  <!-- paths are relative to xslt/ -->
+  <logos>
+    <cover>../graphics/logo_large.png</cover>
+    <cover-width>17cm</cover-width>
+    <header>../graphics/logo_alt.png</header>
+    <header-width>30mm</header-width>
+    <!-- without a footer-width, the logo keeps its own size -->
+    <footer>../graphics/logo_footer.png</footer>
+    <!-- margin or inline -->
+    <footer-placement>margin</footer-placement>
+    <html>../graphics/logo.png</html>
+  </logos>
+  <findings>
+    <extreme>#000000</extreme>
+    <high>#922D00</high>
+    <elevated>#E2632A</elevated>
+    <moderate>#FFA67E</moderate>
+    <low>#F7D4C4</low>
+    <na>silver</na>
+    <unknown>#EDD382</unknown>
+    <new>#CC4900</new>
+    <unresolved>#FF5C00</unresolved>
+    <not-retested>#FE9920</not-retested>
+    <resolved>#15B01A</resolved>
+  </findings>
+  <!-- an empty graphics element disables the front page graphics -->
+  <frontpage>
+    <graphics>../graphics/frontpage_graphics.xml</graphics>
+  </frontpage>
+</theme>

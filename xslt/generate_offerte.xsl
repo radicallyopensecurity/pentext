@@ -90,7 +90,7 @@
 
         <fo:block xsl:use-attribute-sets="frontpagetext">
             <fo:block xsl:use-attribute-sets="frontlogo">
-                <fo:external-graphic src="../graphics/logo_large.png" width="17cm"
+                <fo:external-graphic src="{$logo_cover}" width="{$logo_cover_width}"
                     content-height="scale-to-fit"/>
             </fo:block>
             <fo:footnote>

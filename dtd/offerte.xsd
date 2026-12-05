@@ -20,6 +20,7 @@
         <xs:element maxOccurs="unbounded" minOccurs="0" ref="waivers"/>
       </xs:sequence>
       <xs:attribute ref="xml:lang"/>
+      <xs:attribute name="theme" use="optional" type="xs:NCName"/>
     </xs:complexType>
   </xs:element>
 

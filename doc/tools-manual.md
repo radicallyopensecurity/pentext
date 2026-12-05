@@ -114,6 +114,8 @@ To transform your XML file into XSL-FO, use the following command from the saxon
 
 (Note the source/xslt/target directories in this example, which correspond to the directory structure in the report directory. Also make sure to add the -xi option!)
 
+To use a theme, add `THEME=<id>` to the command or set the `theme` attribute on the root element, as described in [themes/README.md](../themes/README.md).
+
 #### To Generate an Offerte
 
 ```java  -jar saxon9he.jar -s:/path/to/report/source/offerte.xml -xsl:/path/to/report/xslt/generate_offerte.xsl -o:/path/to/report/target/offerte.fo```
