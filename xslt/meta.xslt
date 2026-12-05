@@ -317,9 +317,7 @@
                             </fo:table-cell>
                             <fo:table-cell xsl:use-attribute-sets="td">
                                 <fo:block>
-                                    <xsl:value-of
-                                        select="format-dateTime(@date, '[MNn] [D1o], [Y]', 'en', (), ())"
-                                    />
+                                    <xsl:value-of select="my:formatDate(@date, '[MNn] [D1o], [Y]')"/>
                                 </fo:block>
                             </fo:table-cell>
                             <fo:table-cell xsl:use-attribute-sets="td">

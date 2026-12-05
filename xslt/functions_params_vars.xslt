@@ -24,7 +24,7 @@
     <xsl:param name="EXEC_SUMMARY" select="false()"/>
 
     <!-- language parameter for localization (quote & invoice) -->
-    <xsl:param name="lang" select="/*/@xml:lang"/>
+    <xsl:param name="lang" select="(/*/@xml:lang, 'en')[1]"/>
 
     <!-- keys for numbering (used in report) -->
     <xsl:key name="rosid" match="section | finding | appendix | non-finding" use="@id"/>
@@ -411,6 +411,31 @@
     </xsl:variable>
 
 
+    <!-- month names, as Saxon HE ignores the language of format-date -->
+    <xsl:variable name="nlMonthNames" select="('januari', 'februari', 'maart', 'april', 'mei', 'juni',
+        'juli', 'augustus', 'september', 'oktober', 'november', 'december')"/>
+    <xsl:variable name="deMonthNames" select="('Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+        'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember')"/>
+
+    <!-- a date or dateTime in the document language, TBD without one; US English uses the picture -->
+    <xsl:function name="my:formatDate" as="xs:string">
+        <xsl:param name="value"/>
+        <xsl:param name="picture" as="xs:string"/>
+        <xsl:variable name="date"
+            select="if (string($value) castable as xs:date) then xs:date(string($value))
+                else if (string($value) castable as xs:dateTime) then xs:date(xs:dateTime(string($value)))
+                else ()"/>
+        <xsl:variable name="language" select="lower-case($lang)"/>
+        <xsl:sequence
+            select="if (empty($date)) then 'TBD'
+                else if (matches($language, '^nl(-|$)')) then concat(day-from-date($date), ' ',
+                    $nlMonthNames[month-from-date($date)], ' ', year-from-date($date))
+                else if (matches($language, '^de(-|$)')) then concat(day-from-date($date), '. ',
+                    $deMonthNames[month-from-date($date)], ' ', year-from-date($date))
+                else if ($language = 'en-gb') then format-date($date, '[D1] [MNn] [Y]', 'en', (), ())
+                else format-date($date, $picture, 'en', (), ())"/>
+    </xsl:function>
+
     <!-- document version number (various documents) -->
     <xsl:variable name="latestVersionDate">
         <xsl:choose>
@@ -433,14 +458,7 @@
                 <xsl:for-each select="//version_history/version">
                     <xsl:sort select="xs:dateTime(@date)" order="descending"/>
                     <xsl:if test="position() = 1">
-                        <xsl:value-of
-                            select="format-dateTime(@date, '[MNn] [D1o], [Y]', 'en', (), ())"/>
-                        <!-- Note: this should be: 
-                    <xsl:value-of select="format-dateTime(@date, $localDateFormat, $lang, (), ())"/> 
-                    to properly be localised, but we're using Saxon HE instead of PE/EE and having localised month names 
-                    would require creating a LocalizerFactory 
-                    See http://www.saxonica.com/html/documentation/extensibility/config-extend/localizing/ for more info
-                    sounds like I'd have to know Java for that so for now, the date isn't localised. :) -->
+                        <xsl:value-of select="my:formatDate(@date, '[MNn] [D1o], [Y]')"/>
                     </xsl:if>
                 </xsl:for-each>
             </xsl:otherwise>

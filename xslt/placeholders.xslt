@@ -937,9 +937,7 @@
                               self::p_draftdue or self::p_reportdue) and string($placeholderElement) castable as xs:date"
           >
                         <!-- pretty printing for date -->
-                        <xsl:value-of
-              select="format-date($placeholderElement, '[MNn] [D1], [Y]', 'en', (), ())"
-            />
+                        <xsl:value-of select="my:formatDate($placeholderElement, '[MNn] [D1], [Y]')"/>
                     </xsl:when>
                     <xsl:when
             test="(self::contract_end_date or
