@@ -121,7 +121,9 @@
                 weird in the finding summary table. Consider adding a description_summary element
                 for finding <xsl:value-of select="parent::finding/@id"/>.</xsl:message>
         </xsl:if>
-        <xsl:apply-templates mode="summarytable"/>
+        <xsl:apply-templates mode="summarytable">
+            <xsl:with-param name="in_summary_table" select="true()" tunnel="yes"/>
+        </xsl:apply-templates>
     </xsl:template>
 
     <xsl:template match="technicaldescription">
@@ -152,7 +154,9 @@
                 recommendation_summary element for finding <xsl:value-of
                     select="parent::finding/@id"/>.</xsl:message>
         </xsl:if>
-        <xsl:apply-templates mode="summarytable"/>
+        <xsl:apply-templates mode="summarytable">
+            <xsl:with-param name="in_summary_table" select="true()" tunnel="yes"/>
+        </xsl:apply-templates>
     </xsl:template>
 
     <xsl:template match="update" name="update">
@@ -197,10 +201,14 @@
     </xsl:template>
 
     <xsl:template match="recommendation_summary" mode="summarytable">
-        <xsl:apply-templates mode="summarytable"/>
+        <xsl:apply-templates mode="summarytable">
+            <xsl:with-param name="in_summary_table" select="true()" tunnel="yes"/>
+        </xsl:apply-templates>
     </xsl:template>
     <xsl:template match="description_summary" mode="summarytable">
-        <xsl:apply-templates mode="summarytable"/>
+        <xsl:apply-templates mode="summarytable">
+            <xsl:with-param name="in_summary_table" select="true()" tunnel="yes"/>
+        </xsl:apply-templates>
     </xsl:template>
 
 </xsl:stylesheet>
