@@ -1,0 +1,23 @@
+name: REUSE
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  lint:
+    name: REUSE lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # REUSE.toml declares the fonts
+      - name: Lint the fonts
+        run: pipx run --spec reuse==6.3.0 reuse lint-file fonts/*.ttf
