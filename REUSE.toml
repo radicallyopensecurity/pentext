@@ -1,0 +1,22 @@
+version = 1
+
+[[annotations]]
+path = "fonts/OpenSans-*.ttf"
+SPDX-FileCopyrightText = "2010-2011 Google Corporation"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Liberation 1.x: Red Hat's license agreement grants the GPL v2 with a font embedding and an anti-lockdown exception
+[[annotations]]
+path = ["fonts/LiberationMono-*.ttf", "fonts/LiberationSerif-*.ttf"]
+SPDX-FileCopyrightText = "2007 Red Hat, Inc."
+SPDX-License-Identifier = "GPL-2.0-only AND LicenseRef-Liberation"
+
+[[annotations]]
+path = "fonts/LiberationSans-*.ttf"
+SPDX-FileCopyrightText = "2007 Ascender Corporation"
+SPDX-License-Identifier = "GPL-2.0-only AND LicenseRef-Liberation"
+
+[[annotations]]
+path = "fonts/LiberationSansNarrow-*.ttf"
+SPDX-FileCopyrightText = "2010 Oracle and/or its affiliates"
+SPDX-License-Identifier = "GPL-2.0-only AND LicenseRef-Liberation"
