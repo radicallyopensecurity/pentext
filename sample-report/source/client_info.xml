@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<client xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../dtd/offerte.xsd" id="client">
+        <full_name>Sitting Duck BV</full_name>
+        <short_name>Sitting Duck</short_name>
+        <short_code>SID</short_code>
+        <legal_rep>Jane Doe</legal_rep>
+        <waiver_rep>Jane Doe</waiver_rep>
+        <poc1>John Doe</poc1>
+        <address>Pond Street 1</address>
+        <postal_code>1234 AB</postal_code>
+        <city>Amsterdam</city>
+        <country>The Netherlands</country>
+        <coc nationality="Dutch">12345678</coc>
+        <invoice_rep>John Doe</invoice_rep>
+        <invoice_mail>invoices@sittingduck.example</invoice_mail>
+        <invoice_extra_field></invoice_extra_field>
+        <vat_no>NL000000000B01</vat_no>
+        <rates denomination="eur" lastrevisiondate="2017-03-01">
+                <rate title="juniorpentester">1</rate>
+                <rate title="mediorpentester">2</rate>
+                <rate title="seniorpentester">3</rate>
+                <rate title="expertpentester">5</rate>
+                <rate title="juniormanager">1</rate>
+                <rate title="seniormanager">2</rate>
+        </rates>
+</client>
